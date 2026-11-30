@@ -70,6 +70,16 @@
       addRow({ l: 60, w: 40, h: 40, qty: 5, weight: 18 });
       $('add').addEventListener('click', function () { addRow(); calc(); var ins = tbody.lastChild.querySelector('input'); if (ins) ins.focus(); });
       $('reset').addEventListener('click', function () { tbody.innerHTML = ''; addRow(); calc(); });
+      var cc = $('conv-cbm'), cf = $('conv-cft');
+      if (cc && cf) {
+        var conv = function (src, dst, from, to) {
+          var v = src.value === '' ? NaN : Number(src.value);
+          dst.value = isFinite(v) ? String(Number(C.convert(v, from, to).toPrecision(8))) : '';
+        };
+        cc.addEventListener('input', function () { conv(cc, cf, 'cbm', 'cft'); });
+        cf.addEventListener('input', function () { conv(cf, cc, 'cft', 'cbm'); });
+        conv(cc, cf, 'cbm', 'cft');
+      }
       onInput($('calc'), calc);
     },
 
